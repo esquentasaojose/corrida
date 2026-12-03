@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esquenta com São José – Corrida solidária 19/12/2026 · Acará/PA</title>
+<meta name="description" content="Corrida solidária da Paróquia São José, em Acará/PA. 19 de dezembro de 2026, largada às 20h na Praça Matriz. Percurso de 4 km. Faça sua inscrição.">
+<meta property="og:title" content="Esquenta com São José – Corrida solidária">
+<meta property="og:description" content="19 de dezembro de 2026 · Praça Matriz, Acará/PA · 4 km · Apenas 300 vagas.">
+<meta property="og:image" content="img/flyer.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vinho:#2e070d; --bordo:#7a1020; --bordo-2:#9b1b2e;
+  --ouro:#f4b400; --ouro-claro:#ffd65c; --creme:#fff6e0; --creme-2:#fbe9bf;
+  --texto:#2b1215; --suave:#6e5a58; --linha:#e6d3a8; --ok:#1f7a3d; --erro:#b3261e;
+  --titulo:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --corpo:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--corpo);color:var(--texto);background:var(--creme);line-height:1.55;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--titulo);font-style:italic;font-weight:800;line-height:1;margin:0}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:700 1rem var(--corpo);padding:.9rem 1.5rem;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:background .2s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn-ouro{background:var(--ouro);color:var(--vinho)}
+.btn-ouro:hover{background:var(--ouro-claro)}
+.btn-borda{border-color:currentColor;background:transparent}
+.btn-bordo{background:var(--bordo);color:#fff}
+.btn-bordo:hover{background:var(--bordo-2)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:var(--vinho);color:var(--creme);border-bottom:3px solid var(--ouro)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:62px}
+.marca{font:italic 800 1.5rem/1 var(--titulo);text-decoration:none;color:var(--ouro-claro);white-space:nowrap}
+.topo nav{display:flex;gap:1.4rem;align-items:center}
+.topo nav a{text-decoration:none;font-weight:600;font-size:.95rem}
+.topo nav a:hover{color:var(--ouro-claro)}
+.topo .btn{padding:.5rem 1.1rem;font-size:.95rem}
+@media(max-width:760px){.topo nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{background:radial-gradient(70% 90% at 78% 45%,#5d1220 0%,var(--vinho) 70%);color:var(--creme);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding-block:56px 48px}
+.hero .lema{font:italic 700 1.45rem var(--titulo);color:var(--ouro-claro);margin:0 0 .6rem}
+.hero h1{font-size:clamp(3.4rem,9vw,7rem);letter-spacing:-.01em}
+.hero h1 small{display:block;font-size:.42em;color:var(--creme);margin-bottom:.12em}
+.hero h1 span{color:var(--ouro)}
+.hero p.sub{max-width:34rem;margin:1.4rem 0 1.8rem;font-size:1.1rem;color:#f1dcc0}
+.hero .acoes{display:flex;gap:.8rem;flex-wrap:wrap}
+.medalha{width:min(440px,100%);margin-inline:auto;filter:drop-shadow(0 0 40px rgba(244,180,0,.28))}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:40px}.medalha{width:min(300px,70%);order:-1}}
+
+.faixa{background:var(--ouro);color:var(--vinho)}
+.faixa .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.faixa div{padding:1.1rem 1rem;border-left:2px solid rgba(46,7,13,.25)}
+.faixa div:first-child{border-left:0;padding-left:0}
+.faixa b{display:block;font:italic 800 1.9rem/1 var(--titulo)}
+.faixa span{font-size:.92rem;font-weight:600}
+@media(max-width:700px){.faixa .wrap{grid-template-columns:1fr 1fr}.faixa div:nth-child(3){border-left:0;padding-left:0}.faixa div:nth-child(n+3){border-top:2px solid rgba(46,7,13,.25)}}
+
+/* seções */
+section{padding-block:72px}
+.titulo-sec{font-size:clamp(2.4rem,5vw,3.6rem);color:var(--bordo);margin-bottom:1rem}
+.lead{max-width:40rem;color:var(--suave);font-size:1.1rem}
+
+.info{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+@media(max-width:860px){.info{grid-template-columns:1fr;gap:2rem}}
+dl.dados{margin:0;border-top:2px solid var(--bordo)}
+dl.dados div{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--linha)}
+dl.dados dt{font-weight:700;color:var(--bordo)}
+dl.dados dd{margin:0}
+
+.vagas{margin-top:2rem;background:#fff;border:2px solid var(--linha);border-radius:18px;padding:1.2rem 1.3rem}
+.vagas strong{font:italic 800 2.2rem/1 var(--titulo);color:var(--bordo)}
+.barra{height:12px;border-radius:99px;background:var(--creme-2);overflow:hidden;margin:.7rem 0 .4rem}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bordo),var(--ouro));transition:width .8s ease}
+.vagas small{color:var(--suave)}
+
+/* kit */
+.kit{background:var(--vinho);color:var(--creme)}
+.kit .titulo-sec{color:var(--ouro)}
+.kit .lead{color:#e7cfae}
+.kit-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.6rem;margin-top:2.4rem;align-items:center}
+.kit figure{margin:0}
+.kit figcaption{margin-top:.6rem;font-weight:600;color:var(--ouro-claro)}
+.kit figcaption small{display:block;font-weight:400;color:#cdb592}
+.k-med{grid-column:1/3}
+.k-cert{grid-column:3/7}
+.k-chav{grid-column:1/3}
+.k-pul{grid-column:3/7}
+
+.k-cert img,.k-pul img{border-radius:10px}
+.k-chav img{border-radius:14px}
+.extras{margin:2.4rem 0 0;padding:0;list-style:none;display:flex;gap:.7rem;flex-wrap:wrap}
+.extras li{border:1.5px solid var(--ouro);color:var(--ouro-claro);border-radius:99px;padding:.35rem 1rem;font-weight:600;font-size:.95rem}
+@media(max-width:760px){.kit-grid{grid-template-columns:1fr 1fr}.k-med,.k-chav{grid-column:span 1}.k-cert,.k-pul{grid-column:1/-1}}
+
+/* inscrição */
+.insc{background:var(--creme)}
+.passos{display:flex;gap:.6rem;margin:1.6rem 0 1.4rem;font-weight:700;flex-wrap:wrap}
+.passos span{display:flex;align-items:center;gap:.5rem;padding:.4rem .9rem .4rem .45rem;border-radius:99px;background:var(--creme-2);color:var(--suave)}
+.passos span b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--suave);font-size:.9rem}
+.passos span.on{background:var(--bordo);color:#fff}
+.passos span.on b{background:var(--ouro);color:var(--vinho)}
+.passos span.ok{background:var(--ok);color:#fff}
+.painel{background:#fff;border:2px solid var(--linha);border-radius:22px;padding:clamp(1.2rem,3vw,2.2rem);max-width:820px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.2rem}
+.grade .full{grid-column:1/-1}
+@media(max-width:620px){.grade{grid-template-columns:1fr}}
+label.campo{display:block;font-weight:700;font-size:.95rem}
+label.campo em{font-style:normal;font-weight:500;color:var(--suave)}
+.campo input,.campo select,.campo textarea{width:100%;margin-top:.35rem;padding:.8rem .9rem;font:500 1rem var(--corpo);color:var(--texto);background:#fffdf7;border:2px solid var(--linha);border-radius:12px}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--bordo);outline:none;box-shadow:0 0 0 3px rgba(244,180,0,.35)}
+.campo.erro input,.campo.erro select{border-color:var(--erro)}
+.msg{display:none;color:var(--erro);font-weight:600;font-size:.88rem;margin-top:.3rem}
+.campo.erro .msg{display:block}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;font-size:.95rem;padding:0;margin-bottom:.5rem}
+.opcoes{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+@media(max-width:620px){.opcoes{grid-template-columns:1fr}}
+.opc input{position:absolute;opacity:0}
+.opc span{display:block;height:100%;padding:.85rem 1rem;border:2px solid var(--linha);border-radius:14px;font-weight:600;cursor:pointer;background:#fffdf7}
+.opc span small{display:block;font-weight:400;color:var(--suave)}
+.opc input:checked+span{border-color:var(--bordo);background:var(--creme-2);box-shadow:inset 0 0 0 1px var(--bordo)}
+.opc input:focus-visible+span{outline:3px solid var(--ouro);outline-offset:2px}
+.qtd{display:flex;align-items:center;gap:.6rem;margin-top:.35rem}
+.qtd button{width:44px;height:44px;border-radius:12px;border:2px solid var(--linha);background:#fffdf7;font:700 1.3rem var(--corpo);cursor:pointer}
+.qtd input{width:70px;margin:0;text-align:center}
+.resp{display:none;margin-top:1rem;padding:1rem;background:var(--creme-2);border-radius:14px}
+.resp.on{display:block}
+.resp p{margin:0 0 .8rem;font-weight:600}
+.aceites{margin-top:1.4rem;display:grid;gap:.7rem}
+.aceites label{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem}
+.aceites input{width:20px;height:20px;margin-top:.2rem;accent-color:var(--bordo);flex:none}
+.aceites .msg{margin:0 0 0 1.9rem}
+.resumo-val{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:1.6rem;padding-top:1.2rem;border-top:2px dashed var(--linha)}
+.resumo-val b{font:italic 800 2rem/1 var(--titulo);color:var(--bordo)}
+.alerta{padding:.9rem 1rem;border-radius:12px;font-weight:600;margin-top:1rem;display:none}
+.alerta.on{display:block}
+.alerta.erro{background:#fde7e5;color:var(--erro)}
+.alerta.aviso{background:#fff2cc;color:#6b4e00}
+.honeypot{position:absolute;left:-9999px;height:0;overflow:hidden}
+.link-ja{margin-top:1rem;font-size:.95rem}
+.link-ja button{all:unset;color:var(--bordo);font-weight:700;text-decoration:underline;cursor:pointer}
+
+/* pagamento */
+#pagamento{display:none}
+.ok-topo{display:flex;gap:1rem;align-items:center;margin-bottom:1.4rem}
+.ok-topo .selo{flex:none;width:58px;height:58px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:1.8rem}
+.ok-topo h3{font-size:2.2rem;color:var(--bordo)}
+.num{display:inline-block;background:var(--vinho);color:var(--ouro);font:italic 800 1.6rem var(--titulo);padding:.25rem .8rem;border-radius:10px;letter-spacing:.04em}
+.pix{display:grid;grid-template-columns:200px 1fr;gap:1.6rem;align-items:start;margin:1.4rem 0;padding:1.3rem;background:var(--creme-2);border-radius:18px}
+@media(max-width:620px){.pix{grid-template-columns:1fr;justify-items:center}.pix .det{width:100%}}
+#qr{width:200px;height:200px;background:#fff;padding:8px;border-radius:12px;display:grid;place-items:center;font-size:.85rem;text-align:center;color:var(--suave)}
+#qr img,#qr canvas{width:100%!important;height:auto!important}
+.det dl{margin:0 0 1rem}
+.det dl div{display:flex;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(122,16,32,.15)}
+.det dt{min-width:5.6rem;font-weight:700;color:var(--bordo)}
+.det dd{margin:0;font-weight:600}
+.copiar{display:flex;gap:.6rem;flex-wrap:wrap}
+.copiar .btn{padding:.65rem 1.1rem;font-size:.95rem}
+.wpp{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.8rem}
+@media(max-width:620px){.wpp{grid-template-columns:1fr}}
+.btn-wpp{background:#1f9d55;color:#fff;flex-direction:column;gap:0;border-radius:16px;padding:.8rem 1rem;text-align:center}
+.btn-wpp:hover{background:#188247}
+.btn-wpp small{font-weight:500;opacity:.9}
+.nota{font-size:.92rem;color:var(--suave);margin-top:1.2rem}
+
+/* regulamento */
+.reg{background:#fff}
+.reg details{border-bottom:1px solid var(--linha);max-width:820px}
+.reg details:first-of-type{border-top:2px solid var(--bordo)}
+.reg summary{cursor:pointer;padding:1rem 0;font-weight:700;color:var(--bordo);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.reg summary::after{content:"+";font-size:1.4rem;line-height:1}
+.reg details[open] summary::after{content:"–"}
+.reg details div{padding:0 0 1.2rem;color:var(--texto)}
+.reg details p{margin:.2rem 0 .7rem}
+.reg ul{margin:.2rem 0 .7rem;padding-left:1.2rem}
+.flyer{display:grid;grid-template-columns:260px 1fr;gap:2rem;align-items:center;margin-top:3rem;max-width:820px}
+.flyer img{border-radius:14px;box-shadow:0 10px 30px rgba(46,7,13,.25)}
+@media(max-width:620px){.flyer{grid-template-columns:1fr}.flyer img{max-width:260px}}
+
+footer{background:var(--vinho);color:#e7cfae;padding-block:44px;font-size:.95rem}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem}
+footer h3{color:var(--ouro);font-size:1.7rem;margin-bottom:.5rem}
+footer a{color:var(--ouro-claro)}
+footer p{margin:.2rem 0}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barra i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#topo">Esquenta com São José</a>
+    <nav aria-label="Principal">
+      <a href="#informacoes">Informações</a>
+      <a href="#kit">Kit do atleta</a>
+      <a href="#regulamento">Regulamento</a>
+      <a class="btn btn-ouro" href="#inscricao">Inscreva-se</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <p class="lema">Fé que move, força que corre!</p>
+      <h1><small>Esquenta com</small><span>São José</span></h1>
+      <p class="sub">Corrida solidária da Paróquia São José de Acará. Cada inscrição vira cesta básica para famílias que precisam, a tempo do Natal.</p>
+      <div class="acoes">
+        <a class="btn btn-ouro" href="#inscricao">Quero me inscrever</a>
+        <a class="btn btn-borda" href="#informacoes">Ver informações</a>
+      </div>
+    </div>
+    <img class="medalha" src="img/medalha.png" alt="Medalha de metal da corrida, com São José e o Menino Jesus" width="500" height="512">
+  </div>
+</section>
+
+<div class="faixa">
+  <div class="wrap">
+    <div><b>Sáb, 19 dez</b><span>Dezembro de 2026</span></div>
+    <div><b>19h30</b><span>Concentração, Praça Matriz</span></div>
+    <div><b>20h</b><span>Largada</span></div>
+    <div><b>4 km</b><span>Percurso com hidratação a cada 1 km</span></div>
+  </div>
+</div>
+
+<section id="informacoes">
+  <div class="wrap info">
+    <div>
+      <h2 class="titulo-sec">Correr também é um gesto de caridade</h2>
+      <p class="lead">Em todo dia 19 a paróquia celebra a missa votiva a São José. No último 19 do ano, a celebração acontece de um jeito diferente: com esporte, comunidade e solidariedade.</p>
+      <p class="lead">Toda a arrecadação de alimentos vai para a Pastoral da Caridade, que monta e distribui cestas básicas para famílias em vulnerabilidade social. Aberta a iniciantes e experientes; o ritmo é de cada um.</p>
+
+      <div class="vagas" aria-live="polite">
+        <strong id="vagasTxt">300 vagas</strong>
+        <div class="barra" role="progressbar" aria-label="Vagas preenchidas" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0" id="barraWrap"><i id="barra"></i></div>
+        <small id="vagasSub">Carregando vagas…</small>
+      </div>
+    </div>
+
+    <dl class="dados">
+      <div><dt>Data</dt><dd>Sábado, 19 de dezembro de 2026</dd></div>
+      <div><dt>Local</dt><dd>Praça Matriz, Acará – PA</dd></div>
+      <div><dt>Concentração</dt><dd>19h30</dd></div>
+      <div><dt>Largada</dt><dd>20h</dd></div>
+      <div><dt>Percurso</dt><dd>4 km, com ponto de hidratação a cada 1 km</dd></div>
+      <div><dt>Inscrição</dt><dd>R$ 35,00 + doação de 1 alimento (café, leite em pó ou óleo de cozinha)</dd></div>
+      <div><dt>Vagas</dt><dd>Apenas 300 inscrições</dd></div>
+      <div><dt>Menores de 18</dt><dd>Participam com autorização dos pais ou responsáveis</dd></div>
+      <div><dt>Retirada do kit</dt><dd>Data e local serão divulgados pelos canais oficiais da organização</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="kit" id="kit">
+  <div class="wrap">
+    <h2 class="titulo-sec">Seu kit do atleta</h2>
+    <p class="lead">Tudo isso para quem se inscrever, para guardar a lembrança de uma corrida que fez diferença.</p>
+    <div class="kit-grid">
+      <figure class="k-med"><img src="img/medalha.png" alt="Medalha de metal personalizada" loading="lazy"><figcaption>Medalha de metal<small>Com São José e o Menino Jesus</small></figcaption></figure>
+      <figure class="k-cert"><img src="img/certificado.jpg" alt="Certificado de participação" loading="lazy"><figcaption>Certificado de participação<small>Para emoldurar e guardar</small></figcaption></figure>
+      <figure class="k-chav"><img src="img/chaveiro.jpg" alt="Chaveiro de acrílico de São José" loading="lazy"><figcaption>Chaveiro de São José<small>Lembrança do evento</small></figcaption></figure>
+      <figure class="k-pul"><img src="img/pulseira.jpg" alt="Pulseiras vermelhas numeradas" loading="lazy"><figcaption>Pulseira numerada<small>Identifica você e deve ser usada durante todo o percurso</small></figcaption></figure>
+    </div>
+    <ul class="extras"><li>Frutas na chegada</li><li>Hidratação a cada 1 km</li></ul>
+  </div>
+</section>
+
+<section class="insc" id="inscricao">
+  <div class="wrap">
+    <h2 class="titulo-sec">Faça sua inscrição</h2>
+    <p class="lead">Preencha seus dados, escolha o alimento da doação e siga para o pagamento. A vaga só é confirmada depois que a organização conferir o PIX.</p>
+
+    <div class="passos" aria-label="Etapas">
+      <span class="on" id="p1"><b>1</b>Seus dados</span>
+      <span id="p2"><b>2</b>Pagamento</span>
+    </div>
+
+    <!-- ETAPA 1 -->
+    <div class="painel" id="formPainel">
+      <form id="form" novalidate autocomplete="on">
+        <div class="grade">
+          <label class="campo full">Nome completo
+            <input name="nome" id="nome" autocomplete="name" required>
+            <span class="msg">Informe nome e sobrenome.</span>
+          </label>
+          <label class="campo">CPF
+            <input name="cpf" id="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" autocomplete="off" required>
+            <span class="msg" id="cpfMsg">CPF inválido.</span>
+          </label>
+          <label class="campo">Data de nascimento
+            <input name="nascimento" id="nascimento" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="bday" required>
+            <span class="msg">Informe uma data válida.</span>
+          </label>
+          <label class="campo">Sexo
+            <select name="sexo" id="sexo" required>
+              <option value="">Selecione</option>
+              <option>Feminino</option><option>Masculino</option><option>Prefiro não informar</option>
+            </select>
+            <span class="msg">Selecione uma opção.</span>
+          </label>
+          <label class="campo">WhatsApp
+            <input name="telefone" id="telefone" type="tel" inputmode="numeric" placeholder="(91) 90000-0000" maxlength="15" autocomplete="tel" required>
+            <span class="msg">Informe DDD e número.</span>
+          </label>
+          <label class="campo">E-mail
+            <input name="email" id="email" type="email" autocomplete="email" required>
+            <span class="msg">Informe um e-mail válido.</span>
+          </label>
+          <label class="campo">Cidade
+            <input name="cidade" id="cidade" autocomplete="address-level2" value="Acará" required>
+            <span class="msg">Informe a cidade.</span>
+          </label>
+          <label class="campo full">Contato de emergência <em>(nome e telefone)</em>
+            <input name="emergencia" id="emergencia" placeholder="Ex.: Maria Silva – (91) 90000-0000" required>
+            <span class="msg">Informe nome e telefone de quem avisar.</span>
+          </label>
+        </div>
+
+        <div class="resp" id="respBox">
+          <p>Você é menor de 18 anos. Um responsável precisa autorizar a participação.</p>
+          <div class="grade">
+            <label class="campo">Nome do responsável
+              <input name="responsavel" id="responsavel">
+              <span class="msg">Informe o nome completo.</span>
+            </label>
+            <label class="campo">CPF do responsável
+              <input name="cpfResponsavel" id="cpfResponsavel" inputmode="numeric" placeholder="000.000.000-00" maxlength="14">
+              <span class="msg">CPF inválido.</span>
+            </label>
+          </div>
+        </div>
+
+        <fieldset style="margin-top:1.4rem" id="alimentoSet">
+          <legend>Alimento da doação <em style="font-weight:500;color:var(--suave)">(mínimo 1 item, em embalagem lacrada e dentro da validade)</em></legend>
+          <div class="opcoes">
+            <label class="opc"><input type="radio" name="alimento" value="Café"><span>Pacote de café<small>1 pacote</small></span></label>
+            <label class="opc"><input type="radio" name="alimento" value="Leite em pó"><span>Leite em pó<small>1 pacote</small></span></label>
+            <label class="opc"><input type="radio" name="alimento" value="Óleo"><span>Óleo de cozinha<small>1 garrafa</small></span></label>
+          </div>
+          <p class="msg" id="alimentoMsg" style="margin-top:.5rem">Escolha o alimento que você vai doar.</p>
+        </fieldset>
+
+        <div class="campo" style="margin-top:1rem">
+          <span style="font-weight:700;font-size:.95rem">Quantidade de itens <em style="font-style:normal;font-weight:500;color:var(--suave)">(quer doar mais? fica à vontade)</em></span>
+          <div class="qtd">
+            <button type="button" id="menos" aria-label="Diminuir quantidade">−</button>
+            <input id="qtd" name="qtd" type="number" min="1" max="50" value="1" inputmode="numeric" aria-label="Quantidade">
+            <button type="button" id="mais" aria-label="Aumentar quantidade">+</button>
+          </div>
+        </div>
+
+        <label class="campo" style="margin-top:1rem">Saúde ou observações <em>(opcional: alergias, medicamentos, condições)</em>
+          <textarea name="obs" id="obs" rows="2" maxlength="200"></textarea>
+        </label>
+
+        <div class="honeypot" aria-hidden="true"><label>Site <input name="site" id="site" tabindex="-1" autocomplete="off"></label></div>
+
+        <div class="aceites">
+          <div>
+            <label><input type="checkbox" id="aceite"><span>Li e concordo com o <a href="#regulamento">regulamento</a> da corrida e autorizo o uso dos meus dados apenas para a organização do evento.</span></label>
+            <p class="msg" id="aceiteMsg">É preciso aceitar para continuar.</p>
+          </div>
+          <div>
+            <label><input type="checkbox" id="saude"><span>Declaro estar em condições adequadas de saúde para correr 4 km.</span></label>
+            <p class="msg" id="saudeMsg">É preciso confirmar para continuar.</p>
+          </div>
+        </div>
+
+        <div class="alerta" id="alerta" role="alert"></div>
+
+        <div class="resumo-val">
+          <div>Inscrição <b>R$ 35,00</b> <span style="color:var(--suave)">+ doação de alimento</span></div>
+          <button class="btn btn-bordo" type="submit" id="enviar">Continuar para o pagamento</button>
+        </div>
+        <p class="link-ja">Já se inscreveu e falta pagar? <button type="button" id="jaInscrito">Ver dados do PIX</button></p>
+      </form>
+    </div>
+
+    <!-- ETAPA 2 -->
+    <div class="painel" id="pagamento" tabindex="-1">
+      <div class="ok-topo">
+        <div class="selo" aria-hidden="true">✓</div>
+        <div>
+          <h3 id="okTitulo">Inscrição recebida!</h3>
+          <p style="margin:.3rem 0 0" id="okSub">Falta só o pagamento para garantir sua vaga.</p>
+        </div>
+      </div>
+      <p id="numLinha" style="margin:0 0 .4rem">Seu número de pulseira: <span class="num" id="numPulseira">0000</span></p>
+
+      <div class="pix">
+        <div id="qr">Gerando QR Code…</div>
+        <div class="det">
+          <dl>
+            <div><dt>Valor</dt><dd>R$ 35,00</dd></div>
+            <div><dt>Chave PIX</dt><dd>(91) 98491-8540 <span style="font-weight:500">(celular)</span></dd></div>
+            <div><dt>Nome</dt><dd>Tamara do Amparo Cunha</dd></div>
+            <div><dt>Banco</dt><dd>Mercado Pago</dd></div>
+          </dl>
+          <div class="copiar">
+            <button class="btn btn-bordo" type="button" id="copiaChave">Copiar chave PIX</button>
+            <button class="btn btn-ouro" type="button" id="copiaCola">Copiar PIX copia e cola</button>
+          </div>
+          <p class="msg" id="copiado" style="color:var(--ok);display:none;margin-top:.6rem"></p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.8rem;color:var(--bordo);margin-bottom:.3rem">Envie o comprovante</h3>
+      <p style="margin:0">Depois de pagar, mande o comprovante por WhatsApp para um dos organizadores. A mensagem já vai pronta com seu nome e CPF.</p>
+      <div class="wpp">
+        <a class="btn btn-wpp" id="wppCaio" target="_blank" rel="noopener"><b>Caio Boaventura Carneiro</b><small>Organizador · (91) 98572-4456</small></a>
+        <a class="btn btn-wpp" id="wppTamara" target="_blank" rel="noopener"><b>Tamara do Amparo Cunha</b><small>Organizadora · (91) 98491-8540</small></a>
+      </div>
+      <p class="nota">Sua vaga fica confirmada quando a organização conferir o pagamento. O alimento da doação será entregue conforme as orientações que a organização divulgar.</p>
+      <p class="nota"><button class="btn btn-borda" type="button" id="voltar" style="padding:.5rem 1rem;font-size:.9rem">Voltar ao início da inscrição</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="reg" id="regulamento">
+  <div class="wrap">
+    <h2 class="titulo-sec">Regulamento</h2>
+    <p class="lead" style="margin-bottom:1.6rem">Ao se inscrever você declara estar de acordo com todas as regras abaixo.</p>
+
+    <details open><summary>Objetivo e caráter do evento</summary><div>
+      <p>A Corrida Esquenta com São José é uma iniciativa da Paróquia São José de Acará para promover a integração da comunidade por meio da fé, do esporte, da saúde e da solidariedade.</p>
+      <p>O evento arrecada alimentos para cestas básicas, destinadas à Pastoral da Caridade, que as distribui às famílias em vulnerabilidade social. Tem caráter esportivo, religioso, participativo e solidário: o que importa é participar, independentemente de ritmo ou desempenho.</p></div></details>
+
+    <details><summary>Inscrições</summary><div>
+      <p>Valor de R$ 35,00, mais a doação de pelo menos um item: 1 pacote de café, 1 pacote de leite em pó ou 1 garrafa de óleo de cozinha. Quem quiser pode doar mais.</p>
+      <p>Os alimentos devem estar dentro da validade e em embalagens originais lacradas. Há 300 vagas e cada CPF pode fazer uma única inscrição.</p></div></details>
+
+    <details><summary>Kit do participante</summary><div>
+      <ul><li>1 chaveiro personalizado de São José;</li><li>1 certificado de participação;</li><li>1 medalha de metal personalizada;</li><li>1 pulseira personalizada com numeração individual.</li></ul>
+      <p>A pulseira deve ser usada durante todo o percurso. As informações sobre a entrega dos kits serão divulgadas pelos canais oficiais da organização.</p></div></details>
+
+    <details><summary>Participação e percurso</summary><div>
+      <p>Aberta à comunidade: atletas amadores, iniciantes e demais interessados. Cada participante deve respeitar seus limites e estar em condições adequadas de saúde. Menores de idade precisam de autorização dos pais ou responsáveis legais.</p>
+      <p>O percurso é de 4 km, definido pela organização. Todos devem respeitar o trajeto, as orientações da equipe e as normas de segurança.</p></div></details>
+
+    <details><summary>Conduta dos participantes</summary><div>
+      <ul><li>Respeitar corredores, voluntários e organização;</li><li>Zelar pelo patrimônio público e religioso;</li><li>Não descartar resíduos nas vias públicas;</li><li>Seguir as orientações da equipe organizadora;</li><li>Manter respeito, fraternidade e espírito esportivo.</li></ul></div></details>
+
+    <details><summary>Destino dos alimentos</summary><div>
+      <p>Todos os alimentos arrecadados vão para a Pastoral da Caridade da Paróquia São José, que montará cestas básicas para as famílias mais necessitadas, proporcionando um Natal mais digno e fraterno.</p></div></details>
+
+    <details><summary>Disposições gerais</summary><div>
+      <p>A organização pode alterar percurso, horários ou programação para garantir a segurança dos participantes e o bom andamento do evento. Os casos omissos serão avaliados pela comissão organizadora.</p></div></details>
+
+    <div class="flyer">
+      <img src="img/flyer.jpg" alt="Flyer oficial da corrida Esquenta com São José" loading="lazy" width="520" height="650">
+      <div>
+        <h3 style="font-size:2rem;color:var(--bordo);margin-bottom:.5rem">Divulgue a corrida</h3>
+        <p style="margin:0 0 1rem">Baixe o flyer e compartilhe com amigos, família e grupos da comunidade.</p>
+        <a class="btn btn-bordo" href="img/flyer.jpg" download="flyer-esquenta-com-sao-jose.jpg">Baixar flyer</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Paróquia São José – Acará/PA</h3>
+      <p>Cada passo, um gesto de fé. Cada doação, uma expressão de amor ao próximo.</p>
+      <p>São José, rogai por nós!</p>
+    </div>
+    <div>
+      <h3>Fale com a organização</h3>
+      <p>Caio Boaventura Carneiro: <a href="https://wa.me/5591985724456">(91) 98572-4456</a></p>
+      <p>Tamara do Amparo Cunha: <a href="https://wa.me/5591984918540">(91) 98491-8540</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script>
+/* =============== CONFIGURAÇÃO =============== */
+// Cole aqui a URL do App da Web do Google Apps Script (termina em /exec).
+// Enquanto estiver vazia, o site roda em MODO TESTE (nada é salvo).
+const SCRIPT_URL = "";
+
+const LIMITE = 300;
+const PIX = {
+  chave: "+5591984918540",
+  chaveExibicao: "(91) 98491-8540",
+  nome: "TAMARA DO AMPARO CUNHA",
+  cidade: "ACARA",
+  valor: "35.00"
+};
+const WHATS = { caio: "5591985724456", tamara: "5591984918540" };
+/* ============================================ */
+
+const $ = (id) => document.getElementById(id);
+let inscrito = null; // dados da inscrição concluída
+let vagasRestantes = LIMITE;
+
+/* ---------- máscaras ---------- */
+const soNum = (v) => String(v).replace(/\D/g, "");
+function maskCpf(v){
+  const d = soNum(v).slice(0,11);
+  return d.replace(/^(\d{3})(\d)/,"$1.$2").replace(/^(\d{3})\.(\d{3})(\d)/,"$1.$2.$3").replace(/\.(\d{3})(\d)/,".$1-$2");
+}
+function maskTel(v){
+  const d = soNum(v).slice(0,11);
+  if (d.length <= 2) return d ? "(" + d : "";
+  if (d.length <= 6) return "(" + d.slice(0,2) + ") " + d.slice(2);
+  if (d.length <= 10) return "(" + d.slice(0,2) + ") " + d.slice(2,6) + "-" + d.slice(6);
+  return "(" + d.slice(0,2) + ") " + d.slice(2,7) + "-" + d.slice(7);
+}
+function maskData(v){
+  const d = soNum(v).slice(0,8);
+  return d.replace(/^(\d{2})(\d)/,"$1/$2").replace(/^(\d{2})\/(\d{2})(\d)/,"$1/$2/$3");
+}
+[["cpf",maskCpf],["cpfResponsavel",maskCpf],["telefone",maskTel],["nascimento",maskData]].forEach(([id,fn])=>{
+  $(id).addEventListener("input", e => { e.target.value = fn(e.target.value); });
+});
+
+/* ---------- validações ---------- */
+function cpfValido(v){
+  const c = soNum(v);
+  if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+  for (let t = 9; t < 11; t++){
+    let s = 0;
+    for (let i = 0; i < t; i++) s += +c[i] * (t + 1 - i);
+    if (((s * 10) % 11) % 10 !== +c[t]) return false;
+  }
+  return true;
+}
+function idadeDe(txt){
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(txt);
+  if (!m) return null;
+  const [d, mo, a] = [+m[1], +m[2], +m[3]];
+  const n = new Date(a, mo - 1, d);
+  if (n.getFullYear() !== a || n.getMonth() !== mo - 1 || n.getDate() !== d) return null;
+  const h = new Date();
+  let idade = h.getFullYear() - a;
+  if (h.getMonth() < mo - 1 || (h.getMonth() === mo - 1 && h.getDate() < d)) idade--;
+  return (idade < 0 || idade > 110) ? null : idade;
+}
+function marcar(el, ok, msg){
+  const campo = el.closest(".campo");
+  campo.classList.toggle("erro", !ok);
+  if (msg) campo.querySelector(".msg").textContent = msg;
+  return ok;
+}
+
+$("nascimento").addEventListener("input", () => {
+  const idade = idadeDe($("nascimento").value);
+  $("respBox").classList.toggle("on", idade !== null && idade < 18);
+});
+
+/* quantidade */
+const qtd = $("qtd");
+$("menos").onclick = () => { qtd.value = Math.max(1, (+qtd.value || 1) - 1); };
+$("mais").onclick = () => { qtd.value = Math.min(50, (+qtd.value || 1) + 1); };
+
+/* ---------- vagas ---------- */
+function mostrarVagas(restantes){
+  vagasRestantes = restantes;
+  const ocupadas = LIMITE - restantes;
+  $("barra").style.width = Math.min(100, ocupadas / LIMITE * 100) + "%";
+  $("barraWrap").setAttribute("aria-valuenow", ocupadas);
+  if (restantes <= 0){
+    $("vagasTxt").textContent = "Vagas esgotadas";
+    $("vagasSub").textContent = "Todas as " + LIMITE + " vagas foram preenchidas.";
+    $("enviar").disabled = true;
+    $("enviar").textContent = "Inscrições esgotadas";
+  } else {
+    $("vagasTxt").textContent = restantes + (restantes === 1 ? " vaga restante" : " vagas restantes");
+    $("vagasSub").textContent = ocupadas + " de " + LIMITE + " vagas já preenchidas.";
+  }
+}
+async function carregarVagas(){
+  if (!SCRIPT_URL){ mostrarVagas(LIMITE); $("vagasSub").textContent = "Modo teste: planilha ainda não conectada."; return; }
+  try {
+    const r = await fetch(SCRIPT_URL, { cache: "no-store" });
+    const j = await r.json();
+    if (j.ok) mostrarVagas(j.restantes);
+  } catch (e) { $("vagasSub").textContent = "Não foi possível consultar as vagas agora."; }
+}
+carregarVagas();
+
+/* ---------- envio ---------- */
+function alerta(txt, tipo){
+  const a = $("alerta");
+  a.textContent = txt; a.className = "alerta on " + (tipo || "erro");
+}
+$("form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  $("alerta").className = "alerta";
+
+  const f = ev.target;
+  const idade = idadeDe($("nascimento").value);
+  const menor = idade !== null && idade < 18;
+  const checks = [
+    marcar($("nome"), $("nome").value.trim().split(/\s+/).length >= 2),
+    marcar($("cpf"), cpfValido($("cpf").value), $("cpf").value ? "CPF inválido." : "Informe o CPF."),
+    marcar($("nascimento"), idade !== null),
+    marcar($("sexo"), !!$("sexo").value),
+    marcar($("telefone"), [10,11].includes(soNum($("telefone").value).length)),
+    marcar($("email"), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value)),
+    marcar($("cidade"), $("cidade").value.trim().length > 1),
+    marcar($("emergencia"), $("emergencia").value.trim().length >= 8)
+  ];
+  if (menor){
+    checks.push(marcar($("responsavel"), $("responsavel").value.trim().split(/\s+/).length >= 2));
+    checks.push(marcar($("cpfResponsavel"), cpfValido($("cpfResponsavel").value)));
+  }
+  const alim = f.querySelector('input[name="alimento"]:checked');
+  $("alimentoMsg").style.display = alim ? "none" : "block";
+  $("aceiteMsg").style.display = $("aceite").checked ? "none" : "block";
+  $("saudeMsg").style.display = $("saude").checked ? "none" : "block";
+  checks.push(!!alim, $("aceite").checked, $("saude").checked);
+
+  if (checks.includes(false)){
+    alerta("Revise os campos destacados e tente de novo.");
+    const primeiro = f.querySelector(".campo.erro input, .campo.erro select");
+    if (primeiro) primeiro.focus();
+    return;
+  }
+
+  const dados = {
+    nome: $("nome").value.trim(),
+    cpf: $("cpf").value,
+    nascimento: $("nascimento").value,
+    sexo: $("sexo").value,
+    telefone: $("telefone").value,
+    email: $("email").value.trim(),
+    cidade: $("cidade").value.trim(),
+    alimento: alim.value,
+    qtd: Math.max(1, Math.min(50, parseInt(qtd.value, 10) || 1)),
+    emergencia: $("emergencia").value.trim(),
+    responsavel: menor ? $("responsavel").value.trim() : "",
+    cpfResponsavel: menor ? $("cpfResponsavel").value : "",
+    obs: $("obs").value.trim(),
+    aceite: true,
+    site: $("site").value
+  };
+
+  const btn = $("enviar");
+  btn.disabled = true; btn.textContent = "Enviando…";
+  try {
+    let j;
+    if (!SCRIPT_URL){
+      await new Promise(r => setTimeout(r, 600));
+      j = { ok: true, numero: "0001", cpf: dados.cpf, restantes: LIMITE - 1 };
+    } else {
+      const r = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(dados) }); // text/plain evita bloqueio de CORS
+      j = await r.json();
+    }
+    if (j.ok){
+      inscrito = { nome: dados.nome, cpf: j.cpf || dados.cpf, numero: j.numero };
+      if (typeof j.restantes === "number") mostrarVagas(j.restantes);
+      abrirPagamento(false);
+    } else if (j.code === "DUPLICADO"){
+      alerta("Este CPF já tem inscrição. Se ainda não pagou, use o link “Ver dados do PIX” logo abaixo do botão.", "aviso");
+    } else if (j.code === "ESGOTADO"){
+      mostrarVagas(0);
+      alerta("As vagas acabaram. Obrigado pelo interesse!");
+    } else {
+      alerta(j.message || "Não foi possível concluir. Tente novamente.");
+    }
+  } catch (e) {
+    alerta("Falha de conexão. Verifique sua internet e tente novamente. Sua inscrição só vale depois da tela de pagamento.");
+  } finally {
+    if (vagasRestantes > 0){ btn.disabled = false; btn.textContent = "Continuar para o pagamento"; }
+  }
+});
+
+/* ---------- pagamento ---------- */
+function tlv(id, v){ return id + String(v.length).padStart(2, "0") + v; }
+function crc16(s){
+  let c = 0xFFFF;
+  for (let i = 0; i < s.length; i++){
+    c ^= s.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++){ c = (c & 0x8000) ? ((c << 1) ^ 0x1021) : (c << 1); c &= 0xFFFF; }
+  }
+  return c.toString(16).toUpperCase().padStart(4, "0");
+}
+function payloadPix(){
+  const p = tlv("00","01")
+    + tlv("26", tlv("00","br.gov.bcb.pix") + tlv("01", PIX.chave))
+    + tlv("52","0000") + tlv("53","986") + tlv("54", PIX.valor)
+    + tlv("58","BR") + tlv("59", PIX.nome) + tlv("60", PIX.cidade)
+    + tlv("62", tlv("05","***")) + "6304";
+  return p + crc16(p);
+}
+function copiar(txt, aviso){
+  const ok = () => { const c = $("copiado"); c.textContent = aviso; c.style.display = "block"; };
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(ok, () => fallback());
+  } else fallback();
+  function fallback(){
+    const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+    t.select(); try { document.execCommand("copy"); ok(); } catch(e){} t.remove();
+  }
+}
+function linkWpp(num){
+  const nome = inscrito && inscrito.nome ? inscrito.nome : "";
+  const linhas = ["Olá! Segue o comprovante do PIX da inscrição na corrida Esquenta com São José (R$ 35,00)."];
+  if (nome) linhas.push("Nome: " + nome);
+  if (inscrito && inscrito.cpf) linhas.push("CPF: " + inscrito.cpf);
+  if (inscrito && inscrito.numero) linhas.push("Nº da pulseira: " + inscrito.numero);
+  return "https://wa.me/" + num + "?text=" + encodeURIComponent(linhas.join("\n"));
+}
+function desenharQr(){
+  const alvo = $("qr");
+  alvo.textContent = "";
+  if (window.QRCode){
+    new QRCode(alvo, { text: payloadPix(), width: 184, height: 184, correctLevel: QRCode.CorrectLevel.M });
+  } else {
+    alvo.textContent = "QR Code indisponível. Use a chave PIX ao lado.";
+  }
+}
+function abrirPagamento(semDados){
+  $("formPainel").style.display = "none";
+  $("pagamento").style.display = "block";
+  $("p1").className = "ok"; $("p2").className = "on";
+  $("numLinha").style.display = semDados ? "none" : "block";
+  if (semDados){
+    inscrito = null;
+    $("okTitulo").textContent = "Pagamento da inscrição";
+    $("okSub").textContent = "Pague o PIX e envie o comprovante, informando seu nome e CPF.";
+  } else {
+    $("okTitulo").textContent = "Inscrição recebida!";
+    $("okSub").textContent = "Falta só o pagamento para garantir sua vaga.";
+    $("numPulseira").textContent = inscrito.numero;
+  }
+  $("wppCaio").href = linkWpp(WHATS.caio);
+  $("wppTamara").href = linkWpp(WHATS.tamara);
+  $("copiado").style.display = "none";
+  desenharQr();
+  $("pagamento").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("pagamento").focus({ preventScroll: true });
+}
+$("jaInscrito").onclick = () => abrirPagamento(true);
+$("copiaChave").onclick = () => copiar(PIX.chave.replace("+55",""), "Chave PIX copiada: " + PIX.chaveExibicao);
+$("copiaCola").onclick = () => copiar(payloadPix(), "Código PIX copia e cola copiado. Cole no app do seu banco.");
+$("voltar").onclick = () => {
+  $("pagamento").style.display = "none"; $("formPainel").style.display = "block";
+  $("p1").className = "on"; $("p2").className = "";
+  $("inscricao").scrollIntoView({ behavior: "smooth" });
+};
+</script>
+</body>
+</html>
