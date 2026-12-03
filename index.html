@@ -314,47 +314,10 @@ footer p{margin:.2rem 0}
             <input name="cpf" id="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" autocomplete="off" required>
             <span class="msg" id="cpfMsg">CPF inválido.</span>
           </label>
-          <label class="campo">Data de nascimento
-            <input name="nascimento" id="nascimento" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="bday" required>
-            <span class="msg">Informe uma data válida.</span>
-          </label>
-          <label class="campo">Sexo
-            <select name="sexo" id="sexo" required>
-              <option value="">Selecione</option>
-              <option>Feminino</option><option>Masculino</option><option>Prefiro não informar</option>
-            </select>
-            <span class="msg">Selecione uma opção.</span>
-          </label>
           <label class="campo">WhatsApp
             <input name="telefone" id="telefone" type="tel" inputmode="numeric" placeholder="(91) 90000-0000" maxlength="15" autocomplete="tel" required>
             <span class="msg">Informe DDD e número.</span>
           </label>
-          <label class="campo">E-mail
-            <input name="email" id="email" type="email" autocomplete="email" required>
-            <span class="msg">Informe um e-mail válido.</span>
-          </label>
-          <label class="campo">Cidade
-            <input name="cidade" id="cidade" autocomplete="address-level2" value="Acará" required>
-            <span class="msg">Informe a cidade.</span>
-          </label>
-          <label class="campo full">Contato de emergência <em>(nome e telefone)</em>
-            <input name="emergencia" id="emergencia" placeholder="Ex.: Maria Silva – (91) 90000-0000" required>
-            <span class="msg">Informe nome e telefone de quem avisar.</span>
-          </label>
-        </div>
-
-        <div class="resp" id="respBox">
-          <p>Você é menor de 18 anos. Um responsável precisa autorizar a participação.</p>
-          <div class="grade">
-            <label class="campo">Nome do responsável
-              <input name="responsavel" id="responsavel">
-              <span class="msg">Informe o nome completo.</span>
-            </label>
-            <label class="campo">CPF do responsável
-              <input name="cpfResponsavel" id="cpfResponsavel" inputmode="numeric" placeholder="000.000.000-00" maxlength="14">
-              <span class="msg">CPF inválido.</span>
-            </label>
-          </div>
         </div>
 
         <fieldset style="margin-top:1.4rem" id="alimentoSet">
@@ -375,10 +338,6 @@ footer p{margin:.2rem 0}
             <button type="button" id="mais" aria-label="Aumentar quantidade">+</button>
           </div>
         </div>
-
-        <label class="campo" style="margin-top:1rem">Saúde ou observações <em>(opcional: alergias, medicamentos, condições)</em>
-          <textarea name="obs" id="obs" rows="2" maxlength="200"></textarea>
-        </label>
 
         <div class="honeypot" aria-hidden="true"><label>Site <input name="site" id="site" tabindex="-1" autocomplete="off"></label></div>
 
@@ -535,11 +494,7 @@ function maskTel(v){
   if (d.length <= 10) return "(" + d.slice(0,2) + ") " + d.slice(2,6) + "-" + d.slice(6);
   return "(" + d.slice(0,2) + ") " + d.slice(2,7) + "-" + d.slice(7);
 }
-function maskData(v){
-  const d = soNum(v).slice(0,8);
-  return d.replace(/^(\d{2})(\d)/,"$1/$2").replace(/^(\d{2})\/(\d{2})(\d)/,"$1/$2/$3");
-}
-[["cpf",maskCpf],["cpfResponsavel",maskCpf],["telefone",maskTel],["nascimento",maskData]].forEach(([id,fn])=>{
+[["cpf",maskCpf],["telefone",maskTel]].forEach(([id,fn])=>{
   $(id).addEventListener("input", e => { e.target.value = fn(e.target.value); });
 });
 
@@ -554,28 +509,12 @@ function cpfValido(v){
   }
   return true;
 }
-function idadeDe(txt){
-  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(txt);
-  if (!m) return null;
-  const [d, mo, a] = [+m[1], +m[2], +m[3]];
-  const n = new Date(a, mo - 1, d);
-  if (n.getFullYear() !== a || n.getMonth() !== mo - 1 || n.getDate() !== d) return null;
-  const h = new Date();
-  let idade = h.getFullYear() - a;
-  if (h.getMonth() < mo - 1 || (h.getMonth() === mo - 1 && h.getDate() < d)) idade--;
-  return (idade < 0 || idade > 110) ? null : idade;
-}
 function marcar(el, ok, msg){
   const campo = el.closest(".campo");
   campo.classList.toggle("erro", !ok);
   if (msg) campo.querySelector(".msg").textContent = msg;
   return ok;
 }
-
-$("nascimento").addEventListener("input", () => {
-  const idade = idadeDe($("nascimento").value);
-  $("respBox").classList.toggle("on", idade !== null && idade < 18);
-});
 
 /* quantidade */
 const qtd = $("qtd");
@@ -618,22 +557,11 @@ $("form").addEventListener("submit", async (ev) => {
   $("alerta").className = "alerta";
 
   const f = ev.target;
-  const idade = idadeDe($("nascimento").value);
-  const menor = idade !== null && idade < 18;
   const checks = [
     marcar($("nome"), $("nome").value.trim().split(/\s+/).length >= 2),
     marcar($("cpf"), cpfValido($("cpf").value), $("cpf").value ? "CPF inválido." : "Informe o CPF."),
-    marcar($("nascimento"), idade !== null),
-    marcar($("sexo"), !!$("sexo").value),
-    marcar($("telefone"), [10,11].includes(soNum($("telefone").value).length)),
-    marcar($("email"), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value)),
-    marcar($("cidade"), $("cidade").value.trim().length > 1),
-    marcar($("emergencia"), $("emergencia").value.trim().length >= 8)
+    marcar($("telefone"), [10,11].includes(soNum($("telefone").value).length))
   ];
-  if (menor){
-    checks.push(marcar($("responsavel"), $("responsavel").value.trim().split(/\s+/).length >= 2));
-    checks.push(marcar($("cpfResponsavel"), cpfValido($("cpfResponsavel").value)));
-  }
   const alim = f.querySelector('input[name="alimento"]:checked');
   $("alimentoMsg").style.display = alim ? "none" : "block";
   $("aceiteMsg").style.display = $("aceite").checked ? "none" : "block";
@@ -650,17 +578,9 @@ $("form").addEventListener("submit", async (ev) => {
   const dados = {
     nome: $("nome").value.trim(),
     cpf: $("cpf").value,
-    nascimento: $("nascimento").value,
-    sexo: $("sexo").value,
     telefone: $("telefone").value,
-    email: $("email").value.trim(),
-    cidade: $("cidade").value.trim(),
     alimento: alim.value,
     qtd: Math.max(1, Math.min(50, parseInt(qtd.value, 10) || 1)),
-    emergencia: $("emergencia").value.trim(),
-    responsavel: menor ? $("responsavel").value.trim() : "",
-    cpfResponsavel: menor ? $("cpfResponsavel").value : "",
-    obs: $("obs").value.trim(),
     aceite: true,
     site: $("site").value
   };
