@@ -78,6 +78,10 @@ dl.dados div{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.9re
 dl.dados dt{font-weight:700;color:var(--bordo)}
 dl.dados dd{margin:0}
 
+.mapa{margin-top:1.6rem;border:2px solid var(--linha);border-radius:18px;overflow:hidden;background:#fff}
+.mapa iframe{display:block;width:100%;height:290px;border:0}
+.mapa-rodape{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.9rem 1.1rem}
+.mapa-rodape .btn{padding:.6rem 1.2rem;font-size:.95rem}
 .vagas{margin-top:2rem;background:#fff;border:2px solid var(--linha);border-radius:18px;padding:1.2rem 1.3rem}
 .vagas strong{font:italic 800 2.2rem/1 var(--titulo);color:var(--bordo)}
 .barra{height:12px;border-radius:99px;background:var(--creme-2);overflow:hidden;margin:.7rem 0 .4rem}
@@ -250,6 +254,7 @@ footer p{margin:.2rem 0}
       </div>
     </div>
 
+    <div>
     <dl class="dados">
       <div><dt>Data</dt><dd>Sábado, 19 de dezembro de 2026</dd></div>
       <div><dt>Local</dt><dd>Praça Matriz, Acará – PA</dd></div>
@@ -261,6 +266,15 @@ footer p{margin:.2rem 0}
       <div><dt>Menores de 18</dt><dd>Participam com autorização dos pais ou responsáveis</dd></div>
       <div><dt>Retirada do kit</dt><dd>Data e local serão divulgados pelos canais oficiais da organização</dd></div>
     </dl>
+    <div class="mapa">
+      <iframe title="Mapa da Praça Matriz São José, local da concentração" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=-1.9614113,-48.1989527&amp;z=17&amp;hl=pt-BR&amp;output=embed"></iframe>
+      <div class="mapa-rodape">
+        <span><b>Concentração às 19h30</b><br>Praça Matriz São José, Acará – PA</span>
+        <a class="btn btn-bordo" href="https://maps.app.goo.gl/mR5LTn7TE8bjdgDK9" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+    </div>
+    </div>
   </div>
 </section>
 
