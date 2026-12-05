@@ -87,6 +87,9 @@ dl.dados dd{margin:0}
 .barra{height:12px;border-radius:99px;background:var(--creme-2);overflow:hidden;margin:.7rem 0 .4rem}
 .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bordo),var(--ouro));transition:width .8s ease}
 .vagas small{color:var(--suave)}
+.vagas .status{display:block;margin-top:.55rem;font-weight:700;color:var(--bordo);font-size:.95rem}
+.vagas .status:empty{display:none}
+.vagas .nota{display:block;margin-top:.5rem;font-size:.72rem;opacity:.85}
 
 /* kit */
 .kit{background:var(--vinho);color:var(--creme)}
@@ -249,9 +252,11 @@ footer p{margin:.2rem 0}
       <p class="lead">Aberta a iniciantes e experientes; o ritmo é de cada um.</p>
 
       <div class="vagas" aria-live="polite">
-        <strong id="vagasTxt">300 vagas</strong>
-        <div class="barra" role="progressbar" aria-label="Vagas preenchidas" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0" id="barraWrap"><i id="barra"></i></div>
+        <strong id="vagasTxt">0% preenchidas</strong>
+        <div class="barra" role="progressbar" aria-label="Porcentagem de vagas preenchidas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barraWrap"><i id="barra"></i></div>
         <small id="vagasSub">Carregando vagas…</small>
+        <span class="status" id="vagasStatus"></span>
+        <small class="nota">Vagas liberadas em etapas, até o limite de 300.</small>
       </div>
     </div>
 
@@ -523,19 +528,32 @@ $("menos").onclick = () => { qtd.value = Math.max(1, (+qtd.value || 1) - 1); };
 $("mais").onclick = () => { qtd.value = Math.min(50, (+qtd.value || 1) + 1); };
 
 /* ---------- vagas ---------- */
+const ETAPA_INICIAL = 70, ETAPA_PASSO = 10;
+function fmtPct(v, decimais){
+  return v.toLocaleString("pt-BR", { minimumFractionDigits: decimais, maximumFractionDigits: decimais });
+}
 function mostrarVagas(restantes){
   vagasRestantes = restantes;
   const ocupadas = LIMITE - restantes;
-  $("barra").style.width = Math.min(100, ocupadas / LIMITE * 100) + "%";
-  $("barraWrap").setAttribute("aria-valuenow", ocupadas);
+  // etapa atual: 70 vagas; ao encher, abre mais 10, e assim até o limite de 300
+  const etapa = Math.min(LIMITE, Math.max(ETAPA_INICIAL, (Math.floor(ocupadas / ETAPA_PASSO) + 1) * ETAPA_PASSO));
+  const pct = Math.min(100, ocupadas / etapa * 100);
+  const dec = pct >= 85 && pct < 100 ? 1 : 0; // casas decimais só na reta final
+  $("barra").style.width = pct + "%";
+  $("barraWrap").setAttribute("aria-valuenow", Math.round(pct));
   if (restantes <= 0){
     $("vagasTxt").textContent = "Vagas esgotadas";
-    $("vagasSub").textContent = "Todas as " + LIMITE + " vagas foram preenchidas.";
+    $("vagasSub").textContent = "100% das vagas foram preenchidas.";
+    $("vagasStatus").textContent = "";
     $("enviar").disabled = true;
     $("enviar").textContent = "Inscrições esgotadas";
   } else {
-    $("vagasTxt").textContent = restantes + (restantes === 1 ? " vaga restante" : " vagas restantes");
-    $("vagasSub").textContent = ocupadas + " de " + LIMITE + " vagas já preenchidas.";
+    $("vagasTxt").textContent = fmtPct(pct, dec) + "% preenchidas";
+    $("vagasSub").textContent = fmtPct(100 - pct, dec) + "% ainda disponíveis.";
+    $("vagasStatus").textContent =
+      pct >= 95 ? "Restam pouquíssimas vagas nesta etapa!" :
+      pct >= 80 ? "Últimas vagas desta etapa!" :
+      "Inscrições abertas";
   }
 }
 async function carregarVagas(){
